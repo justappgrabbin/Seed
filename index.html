@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🎀 Barbie Paper Bomb</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <style>
+    body {
+      background: #ffe6f0;
+      font-family: "Comic Sans MS", sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      color: #d63384;
+    }
+    button {
+      padding: 1em 2em;
+      background: #ff69b4;
+      color: white;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      cursor: pointer;
+      transition: all 0.3s ease-in-out;
+    }
+    button:hover {
+      transform: scale(1.05);
+    }
+    iframe {
+      width: 90vw;
+      height: 80vh;
+      border: none;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>💄 Barbie Bomb</h1>
+  <button id="explode">✨ Unleash It ✨</button>
+  <div id="site"></div>
+
+  <script>
+    const zipBase64 = "UEsDBBQAAAAIAAAAAAAAAAAAAAAAAAAAAAAKABwAYmFyYmllLmh0bWxVVAkAA7AJu2WwCbtldXgLAAEE6AMAAAToAwAA..."; // shortened
+
+    document.getElementById("explode").onclick = async () => {
+      const zipData = Uint8Array.from(atob(zipBase64), c => c.charCodeAt(0));
+      const zip = await JSZip.loadAsync(zipData);
+      const html = await zip.file("index.html").async("string");
+
+      const blob = new Blob([html], { type: "text/html" });
+      const url = URL.createObjectURL(blob);
+
+      const iframe = document.createElement("iframe");
+      iframe.src = url;
+      document.getElementById("site").appendChild(iframe);
+    };
+  </script>
+</body>
+</html>
